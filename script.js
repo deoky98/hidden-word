@@ -275,7 +275,8 @@ window.HW = window.HW || {};
       document.body.appendChild(s);
       return;
     }
-    if (HW.local) { HW.local.start(); return; } // Firebase 연결 전까지: 한 브라우저 안의 탭끼리 진행
+    if (/[?&]local/.test(location.search)) { HW.local.start(); return; } // 시험용: 한 브라우저 안의 탭끼리 진행
+    if (HW.online) { HW.online.start(); return; }
     HW.render();
   };
 })(window.HW);

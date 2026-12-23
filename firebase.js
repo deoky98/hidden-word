@@ -19,7 +19,7 @@
     fb.auth = app.auth();
     fb.db = app.database();
     fb.TS = firebase.database.ServerValue.TIMESTAMP;
-    fb.db.ref(".info/serverTimeOffset").on("value", function (s) { fb.offset = s.val() || 0; });
+    fb.db.ref(".info/serverTimeOffset").on("value", function (s) { fb.offset = HW.serverOffset = s.val() || 0; });
     var P = firebase.auth.Auth.Persistence;
     return fb.auth.setPersistence(perTab ? P.SESSION : P.LOCAL);
   };
@@ -37,16 +37,21 @@
   // 이 기기가 서버와 연결됐는지
   fb.onConnected = function (cb) { fb.ref(".info/connected").on("value", function (s) { cb(s.val() === true); }); };
 
-  // 접속 표시: 연결되면 online:true, 끊기면 서버가 알아서 online:false 로 바꾼다. 돌려주는 함수를 부르면 멈춘다.
+  // 접속 표시: 연결되면 online:true, 끊기면 서버가 알아서 online:false 로 바꾼다. 돌려주는 함수를 부르면 멈춘다(true를 주면 '끊김'도 남긴다).
   fb.presence = function (path) {
-    var ref = fb.ref(path), info = fb.ref(".info/connected");
+    var ref = fb.ref(path), info = fb.ref(".info/connected"), stopped = false;
     var cb = info.on("value", function (s) {
-      if (s.val() !== true) return;
+      if (s.val() !== true || stopped) return;
       ref.onDisconnect().set({ online: false, at: fb.TS })
-        .then(function () { return ref.set({ online: true, at: fb.TS }); })
+        .then(function () { if (!stopped) return ref.set({ online: true, at: fb.TS }); }) // 멈춘 뒤 늦게 도착해 지운 방을 되살리지 않게
         .catch(function (e) { console.warn("접속 표시 실패", path, e.code); });
     });
-    return function () { info.off("value", cb); ref.onDisconnect().cancel(); };
+    return function (leave) {
+      stopped = true;
+      info.off("value", cb);
+      ref.onDisconnect().cancel();
+      if (leave) ref.set({ online: false, at: fb.TS }).catch(function () {});
+    };
   };
 
   var MSG = {

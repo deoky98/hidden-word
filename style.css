@@ -231,6 +231,23 @@ input:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px;
 .seg button:disabled { opacity: .4; cursor: default; }
 .setnote { font-size: 13px; margin-top: 6px; }
 
+/* 교사 대기실: 모둠별 명단 · 클래스 목록 */
+.roster-box { margin-top: 12px; }
+.roster-box > .lbl { margin-top: 0; font-size: 14px; }
+.roster { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.rcard { background: rgba(255, 255, 255, .28); border: 1px solid rgba(21, 18, 28, .18); padding: 8px 10px; min-width: 0; }
+.rcard .rhead { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-weight: 900; padding-bottom: 6px; border-bottom: 1px solid rgba(21, 18, 28, .25); }
+.rcard .rhead small { margin-left: auto; font-family: var(--sans); font-weight: 400; font-size: 12px; }
+.rcard .member { grid-template-columns: auto 1fr auto; gap: 6px; padding: 5px 0; }
+.rcard .member:last-child { border-bottom: 0; }
+.rcard .member span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rcard .none { font-size: 13px; opacity: .6; padding: 6px 0 2px; }
+.rcard .off-name { opacity: .55; }
+@media (min-width: 900px) { .roster-box { margin-top: 0; } .roster { grid-template-columns: 1fr 1fr 1fr; } }
+.class { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(21, 18, 28, .2); }
+.class b { font-family: var(--serif); font-size: 18px; }
+.class small { display: block; font-size: 13px; }
+
 /* 교사 화면: 넓은 화면(태블릿·노트북)에서는 두 칸 */
 .teacher .cols { display: block; }
 @media (min-width: 900px) {

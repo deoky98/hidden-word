@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>히든 워드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 주소 끝이 #teacher 면 교사, #board 면 전광판, 아무것도 없으면 학생 화면 -->
+<div id="app"></div>
+<div id="overlay" class="overlay hidden"></div>
+
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+<script src="data/words.js"></script>
+<script src="script.js"></script>
+<script src="scoring.js"></script>
+<script src="game.js"></script>
+<script src="board.js"></script>
+<script src="teacher.js"></script>
+<script src="student.js"></script>
+<script src="local.js"></script>
+<script src="firebase.js"></script>
+<script src="online.js"></script>
+<script>HW.start();</script>
+</body>
+</html>
